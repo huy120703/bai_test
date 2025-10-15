@@ -1,0 +1,186 @@
+/* styles/filter-select.css */
+
+.filter-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  background-color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  min-width: 180px;
+  position: relative;
+}
+
+.filter-select:hover {
+  border-color: #9ca3af;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.filter-select:active {
+  transform: translateY(0);
+}
+
+/* Dark mode styles */
+.dark .filter-select {
+  background-color: #1f2937;
+  border-color: #4b5563;
+  color: #f9fafb;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+.dark .filter-select:hover {
+  border-color: #6b7280;
+  background-color: #374151;
+}
+
+.dark .filter-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Options styling */
+.filter-select option {
+  background-color: white;
+  color: #374151;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.dark .filter-select option {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+.filter-select option:hover {
+  background-color: #f3f4f6;
+}
+
+.dark .filter-select option:hover {
+  background-color: #374151;
+}
+
+/* Disabled state */
+.filter-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.filter-select:disabled:hover {
+  border-color: #d1d5db;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Container for additional styling */
+.filter-container {
+  position: relative;
+  display: inline-block;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.dark .filter-label {
+  color: #d1d5db;
+}
+
+/* Icon variant */
+.filter-select.with-icon {
+  padding-left: 2.5rem;
+}
+
+.filter-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  pointer-events: none;
+}
+
+.dark .filter-icon {
+  color: #9ca3af;
+}
+
+/* Small variant */
+.filter-select.small {
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  min-width: 140px;
+  background-size: 14px;
+  background-position: right 8px center;
+}
+
+/* Large variant */
+.filter-select.large {
+  padding: 1rem 3rem 1rem 1.25rem;
+  font-size: 1rem;
+  min-width: 220px;
+  background-size: 18px;
+  background-position: right 16px center;
+}
+
+/* Focus-visible for accessibility */
+.filter-select:focus:not(:focus-visible) {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.filter-select:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .filter-select {
+    min-width: 160px;
+    font-size: 0.75rem;
+    padding: 0.625rem 2.25rem 0.625rem 0.875rem;
+  }
+  
+  .filter-select.large {
+    min-width: 200px;
+    padding: 0.875rem 2.5rem 0.875rem 1rem;
+  }
+}
+
+/* Animation for select opening */
+@keyframes selectOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.filter-select:focus {
+  animation: selectOpen 0.2s ease-out;
+}
